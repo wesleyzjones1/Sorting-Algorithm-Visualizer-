@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithm Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            var t = window.localStorage.getItem('theme');
+            if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        })();
+    </script>
+</head>
+<body>
+<div class="app">
+
+    <header class="toolbar">
+        <div class="toolbar-header">
+            <div class="toolbar-controls">
+                <button class="bubbleSort">Bubble Sort</button>
+                <button class="insertionSort">Insertion Sort</button>
+                <button class="selectionSort">Selection Sort</button>
+                <button class="quickSort">Quick Sort</button>
+                <button class="mergeSort">Merge Sort</button>
+                <button class="btn-new-array newArray">New Array</button>
+            </div>
+
+            <div class="toolbar-brand-shell">
+                <div class="toolbar-brand">
+                    <span class="toolbar-title">Sorting Algorithms</span>
+                    <div class="mini-sort" id="miniSort" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <div class="toolbar-right">
+                <label class="theme-switch" title="Toggle light/dark mode">
+                    <input type="checkbox" id="themeToggle" checked />
+                    <span class="theme-track">
+                        <span class="theme-icon theme-icon-light">&#9788;</span>
+                        <span class="theme-icon theme-icon-dark">&#9790;</span>
+                        <span class="theme-thumb"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <div class="controls-row">
+        <div class="slider-group">
+            <label class="slider-label" for="arr_size">Size</label>
+            <input id="arr_size" type="range" min="4" max="200" step="1" value="50" title="Array size">
+        </div>
+        <div class="slider-group">
+            <label class="slider-label" for="speed_input">Speed</label>
+            <input id="speed_input" type="range" min="1" max="1000" step="1" value="550" title="Sorting speed">
+        </div>
+    </div>
+
+    <div class="visualizer-wrap">
+        <div class="bars-frame">
+            <div id="bars"></div>
+        </div>
+
+        <div class="bottom-panel">
+            <div class="bottom-panel-header">
+                <span class="algorithm-info-title" id="algorithmTitle">Current Algorithm:</span>
+                <div class="stats-row">
+                    <div class="stat-badge">
+                        <span class="stat-label">COMPARISONS:</span>
+                        <span class="stat-val" id="compareCount">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="stat-label">SWAPS:</span>
+                        <span class="stat-val" id="swapCount">0</span>
+                    </div>
+                </div>
+            </div>
+            <p class="algorithm-info-text" id="algorithmDescription">Choose a sorting algorithm to see a simple explanation of how it works.</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="scripts/bubbleSort.js"></script>
+<script src="scripts/insertionSort.js"></script>
+<script src="scripts/selectionSort.js"></script>
+<script src="scripts/quickSort.js"></script>
+<script src="scripts/mergeSort.js"></script>
+<script src="scripts/sortingMain.js"></script>
+
+<script>
+    (function () {
+        var toggle = document.getElementById('themeToggle');
+        var stored = window.localStorage.getItem('theme');
+        var current = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+        document.documentElement.setAttribute('data-theme', current);
+        toggle.checked = (current === 'dark');
+        if (typeof window.refreshBarGradient === 'function') {
+            window.refreshBarGradient();
+        }
+        toggle.addEventListener('change', function () {
+            var next = toggle.checked ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            window.localStorage.setItem('theme', next);
+            if (typeof window.refreshBarGradient === 'function') {
+                window.refreshBarGradient();
+            }
+        });
+    })();
+</script>
+</body>
+</html>

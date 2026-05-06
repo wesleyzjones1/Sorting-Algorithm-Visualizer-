@@ -1,33 +1,120 @@
 # Sorting Algorithm Visualizer
 
-![BubbleSort](https://github.com/wesleyzjones1/Sorting-Algorithm-Visualizer-/assets/150078990/110041a0-9353-4649-be4d-ae295d4e7b27)
+> An interactive, browser-based tool for visualizing and comparing classic sorting algorithms in real time.
 
-This project is a web-based Sorting Algorithm Visualizer that allows users to observe and understand how different sorting algorithms work by visually representing the sorting process. 
-It provides a user-friendly interface where users can interact with various sorting algorithms, such as Bubble Sort, Insertion Sort, Selection Sort, Quick Sort, and Merge Sort.
+Generate a randomized array, select a sorting algorithm, and watch it sort step-by-step — with live statistics tracking comparisons and swaps. Built with vanilla JavaScript for lightweight, zero-dependency performance.
 
-Upon loading the web application, the user is presented with an array of bars, each representing a numerical value. The height of each bar corresponds to the value it represents. 
-The application allows the user to adjust the size of the array and the speed of the sorting algorithm using sliders.
+---
 
-Users can then select a specific sorting algorithm from the available options, and upon clicking the corresponding button, the sorting algorithm is executed. During the sorting process, 
-the application visually represents the comparisons and swaps being made by changing the color of the bars accordingly. The application also provides real-time updates on the number of 
-comparisons and swaps made during the sorting process.
+## Live Demo
+https://wesleyzjones1.github.io/Sorting-Algorithm-Visualizer-/
 
-The web application's interface is designed to dynamically update and reflect the changes happening within the sorting algorithms, giving users a clear visualization of how each algorithm 
-works and the differences in their approaches to sorting data. Overall, the project serves as an educational tool to help users comprehend the inner workings of various sorting algorithms
-and their respective efficiencies.
+---
 
-Merge Sort
-![MergeSort](https://github.com/wesleyzjones1/Sorting-Algorithm-Visualizer-/assets/150078990/73d6ac80-bb41-4362-acef-11d1d45b2d1d)
+## Screenshots
 
-Quick Sort
-![QuickSort](https://github.com/wesleyzjones1/Sorting-Algorithm-Visualizer-/assets/150078990/f2a3e16f-180d-484a-aa3a-a2030951dff4)
+| Bubble Sort | Merge Sort | Quick Sort |
+|---|---|---|
+| ![Bubble Sort V2](images/V2/SortingBubble..png) | ![Merge Sort V2](images/V2/MergeSort.png) | ![Quick Sort V2](images/V2/QuiclSort.png) |
 
-Selection Sort
-![SelectionSort](https://github.com/wesleyzjones1/Sorting-Algorithm-Visualizer-/assets/150078990/ca75ac6d-983e-494b-918b-19ef97f15432)
+| Selection Sort | Insertion Sort | Unsorted Array |
+|---|---|---|
+| ![Selection Sort V2](images/V2/SelectionSort.png) | ![Insertion Sort V2](images/V2/InsertionSort.png) | ![Unsorted Array V2](images/V2/UnsortedArrayLight.png) |
 
-Insertion Sort
-![InsertionSort](https://github.com/wesleyzjones1/Sorting-Algorithm-Visualizer-/assets/150078990/f4fdda10-49f9-4e27-8c15-ec30aa4cce71)
+---
 
-Unsorted Array
-![UnsortedArray](https://github.com/wesleyzjones1/Sorting-Algorithm-Visualizer-/assets/150078990/fa9b4ebc-cb64-4312-b5a8-c48fce07820f)
+## Legacy Version
+
+| V1 Interface |
+|---|
+| ![V1 Bubble Sort](images/V1/BubbleSort.png) |
+
+---
+
+## Features
+
+- **5 algorithms** — each with real-time step-by-step visualization
+- **Adjustable array size** — from small to large datasets
+- **Speed control** — from slow step-through to instant completion
+- **Live statistics** — comparison count, swap count, and elapsed time update as the algorithm runs
+- **Array generation** — instantly create new randomized arrays
+- **Color-coded visualization** — bars change color to highlight comparisons and swaps
+- **Responsive design** — grid resizes to fit your browser window
+- **Dark theme** interface for comfortable viewing
+
+---
+
+## Algorithms
+
+| Algorithm | Time (Best) | Time (Average) | Time (Worst) | Space | Stable |
+|---|---|---|---|---|---|
+| Bubble Sort | O(n) | O(n²) | O(n²) | O(1) | ✅ |
+| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) | ✅ |
+| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) | ❌ |
+| Quick Sort | O(n log n) | O(n log n) | O(n²) | O(log n) | ❌ |
+| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) | ✅ |
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Language | Vanilla JavaScript |
+| Styling | CSS |
+| Build Tool | None (direct browser execution) |
+| Architecture | Modular script organization |
+
+---
+
+## Project Structure
+
+```
+Sorting-Algorithm-Visualizer/
+├── index.html              # Main entry point
+├── styles.css              # Application styling
+├── scripts/
+│   ├── sortingMain.js      # Core application logic
+│   ├── bubbleSort.js       # Bubble sort implementation
+│   ├── insertionSort.js    # Insertion sort implementation
+│   ├── selectionSort.js    # Selection sort implementation
+│   ├── quickSort.js        # Quick sort implementation
+│   └── mergeSort.js        # Merge sort implementation
+├── images/
+│   ├── V1/                 # Legacy version screenshots
+│   └── V2/                 # Current version screenshots
+├── docs/                   # Documentation files
+└── README.md
+```
+
+---
+
+## Getting Started
+
+**Simply open the application:**
+
+1. Clone or download the repository
+2. Open `index.html` in your web browser
+3. Start visualizing sorting algorithms
+
+### How to Use
+
+1. **Adjust Array Size** — Use the size slider to change the number of bars (5-500)
+2. **Control Speed** — Use the speed slider to adjust animation speed
+3. **Generate New Array** — Click the "Generate" button to create a new random array
+4. **Select Algorithm** — Choose from Bubble Sort, Insertion Sort, Selection Sort, Quick Sort, or Merge Sort
+5. **Start Sort** — Click the algorithm button to begin visualization
+6. **Watch Statistics** — Monitor comparisons, swaps, and time in real-time
+
+---
+
+## Educational Value
+
+This visualizer helps students and developers understand:
+- How different sorting algorithms approach the same problem
+- The impact of algorithm choice on performance
+- The relationship between time complexity and actual execution
+- Why some algorithms are preferred in different scenarios
+
+Ideal for computer science courses, interview preparation, and algorithm learning.
 
